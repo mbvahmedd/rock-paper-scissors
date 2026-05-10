@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+function getComputerChoice() {
+    const random = Math.random();
+
+    if (random < 0.33) {
+        return "rock";       // ✅ lowercase
+    } else if (random < 0.66) {
+        return "paper";      // ✅ lowercase
+    } else {
+        return "scissors";   // ✅ lowercase
+    }
+}
+
+function getHumanChoice() {
+    const humanChoice = prompt("Please enter your choice: rock, paper or scissors").toLowerCase();
+    return humanChoice;
+}
+
+function playGame(){
+    let humanScore = 0;
+    let computerScore = 0;
+
+    function playRound(humanChoice, computerChoice) {
+    humanChoice = humanChoice.toLowerCase();
+
+    if (humanChoice === computerChoice) {
+        console.log("It's a Tie!");
+    } else if (
+        (humanChoice === "rock"     && computerChoice === "scissors") ||
+        (humanChoice === "paper"    && computerChoice === "rock")     ||
+        (humanChoice === "scissors" && computerChoice === "paper")
+    ) {
+        humanScore++;
+        console.log("You Win! " + humanChoice + " beats " + computerChoice); 
+    } else {
+        computerScore++;
+        console.log("You Lose! " + computerChoice + " beats " + humanChoice); 
+    }
+
+    console.log("Score — You: " + humanScore + " | Computer: " + computerScore);
+}
+    for (let i = 0; i < 5; i++){
+        const humanChoice = getHumanChoice();
+        const computerChoice = getComputerChoice();
+        playRound(humanChoice,computerChoice);
+    }
+
+    if (humanScore > computerScore) {
+        console.log("You win the game!"); 
+    }
+    else if 
+        (computerScore > humanScore) {
+        console.log("Computer wins the game!");
+        }
+    else { console.log("It's a Tie!"); 
+    }
+}
+playGame();
+</script>
+</body>
+</html>
